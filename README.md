@@ -4,8 +4,8 @@
 
 **Author:** Adam Garantche  
 **Course:** ASCI 2000 – Data Visualization Final Project  
-**Date:** November 2026  
-**Status:** v6 – ride journal website (runs in the browser on GitHub Pages)  
+**Date:** December 2026  
+**Status:** v7 – ride journal website with a demand forecast and an action plan (runs in the browser on GitHub Pages)  
 **Live dashboard:** https://agarantche.github.io/bikeshare-demand-dashboard/
 
 [![The dashboard's home page: the research question and four key findings, styled as a ride journal](docs/img/home.png)](https://agarantche.github.io/bikeshare-demand-dashboard/)
@@ -503,6 +503,19 @@ A **sidebar menu** opens one part of the dashboard at a time, so there is no lon
 | `BikeShare_Report.Rmd`, `BikeShare_Report.docx` | The written report on the hourly data in the style of an exam project report: Tasks 1–10 apply Labs 1–10, Task 11 is the executive summary. Knit the `.Rmd` in RStudio with `report_style.docx` next to it |
 | `BikeShare_Intro_Slides.pptx` | Six intro slides for the presentation, which then moves to the live dashboard |
 | `BikeShare_Analysis.Rmd` | The analysis in R (R Markdown), applying six course labs (Labs 2, 3, 5, 6, 7 and 9) to the dataset. Open it in RStudio and click **Knit** |
+
+### Version History
+
+Each version is a tagged release on GitHub (V4 onward).
+
+| Version | Date | What changed |
+|---|---|---|
+| v7 | December 2026 | Combined demand forecast with a day planner, a ten-model comparison by RMSE, a What to do page with six actions, the eight analysis parts rewritten as plain questions, intro slides, and the written report on the hourly data. Temperatures now use the dataset readme's ranges, shown in °F with wind in mph and times in 12-hour format |
+| v6 | November 9, 2026 | Ride journal design with small animations, and the analysis in R Markdown |
+| v5 | November 2, 2026 | Sidebar layout, one part per course lab, and a new color palette |
+| v4 | October 23, 2026 | The dashboard rebuilt as a static website for GitHub Pages |
+| v2 | October 14, 2026 | Interactive dashboard with the demand model |
+| v1 | October 7, 2026 | First version of the dashboard |
 
 ---
 
