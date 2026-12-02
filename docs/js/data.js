@@ -15,6 +15,12 @@ export async function load() {
   DATA.hours = hours;
 }
 
+//model results made by compare_models.py and forecast.py, loaded the first time a page needs them, then kept
+const extras = {};
+export function loadExtra(name) {
+  return (extras[name] ??= fetch(`data/${name}.json`).then((r) => { if (!r.ok) throw new Error(`data/${name}.json`); return r.json(); }));
+}
+
 //rentals in hour h of a day, for the rider type the charts use
 export function hourOf(d, h, col) {
   return DATA.hours[col][d.i][h];

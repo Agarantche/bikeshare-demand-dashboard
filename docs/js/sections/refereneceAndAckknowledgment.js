@@ -22,7 +22,8 @@ const WRITTEN = [
 //[name, what it did here, link]
 const TOOLS = [
   ["Python, pandas", "cleaning the data and working out the numbers", "https://pandas.pydata.org"],
-  ["scikit-learn", "the expected-rentals model (gradient boosting)", "https://scikit-learn.org"],
+  ["scikit-learn", "the expected-rentals model and most of the models in the comparison", "https://scikit-learn.org"],
+  ["LightGBM and XGBoost", "the boosted-tree models in the model comparison", "https://xgboost.readthedocs.io"],
   ["Vega-Lite 5.23 and Vega-Embed 6.29", "drawing every chart on this site", "https://vega.github.io/vega-lite/"],
   ["R and ggplot2 (tidyverse)", "the R Markdown version of the labs and the written report", "https://www.tidyverse.org"],
   ["Google Fonts: Fraunces, Karla, Caveat", "the headings, body text and handwritten notes", "https://fonts.google.com"],

@@ -16,11 +16,13 @@ import * as disrupt from "./sections/disrupt.js";
 import * as riders from "./sections/riders.js";
 import * as eda from "./sections/eda.js";
 import * as footer from "./sections/footer.js";
+import * as models from "./sections/models.js";
+import * as plan from "./sections/plan.js";
 import * as refs from "./sections/refereneceAndAckknowledgment.js";
 
 //what each part of the page shows, top to bottom (only the open part gets drawn)
 const VIEWS = {
-  home: [home], overview: [overview, daily], when: [when], disrupt: [disrupt], riders: [riders], analysis: [eda], data: [footer], references: [refs],
+  home: [home], overview: [overview, daily], when: [when], disrupt: [disrupt], riders: [riders], analysis: [eda], models: [models], plan: [plan], data: [footer], references: [refs],
 };
 
 const $ = (id) => document.getElementById(id);
@@ -46,7 +48,7 @@ async function render() {
   lastLab = state.lab;
 
   nav.render(v, $("side"), render);
-  const unfiltered = state.view === "home" || state.view === "references"; //these pages dont change with the filters
+  const unfiltered = ["home", "models", "plan", "references"].includes(state.view); //these pages dont change with the filters
   $("filters").hidden = unfiltered;
   if (!unfiltered) overview.renderFilters(v, $("filters"));
   //the overview shows its own message when no days match, the other parts just show nothing

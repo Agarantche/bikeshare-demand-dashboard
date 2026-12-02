@@ -157,6 +157,26 @@ a { color: var(--link); }
 .h3 { font-family: var(--f-head); font-size: 20px; font-weight: 600; color: var(--head); margin: 0; line-height: 1.25; }
 .h4 { font-family: var(--f-head); font-size: 18px; font-weight: 600; color: var(--head); }
 .note { font-size: 13.5px; color: var(--muted); margin: 3px 0 8px; }
+/* forecasting page: the day planner (temperature slider, the forecast number, the level of the day, and what to do) */
+.range { width: 150px; accent-color: var(--accent); vertical-align: middle; cursor: pointer; }
+.range-v { display: inline-block; min-width: 3.4em; margin-left: 6px; font-family: var(--f-head); color: var(--head); }
+.fc { display: flex; flex-direction: column; gap: 4px; }
+.fc-s { font-size: 14px; color: var(--muted); }
+.fc-level { align-self: flex-start; font-family: var(--f-hand); font-size: 24px; font-weight: 700; line-height: 1; color: var(--lv); }
+.todo { margin-top: 12px; padding-top: 12px; border-top: 1.5px dashed var(--edge); }
+.todo ul { margin: 6px 0 0; padding-left: 1.2em; }
+.todo li { max-width: 62rem; margin-bottom: 6px; }
+details.more.card { border-top: 1.5px solid var(--edge); padding-top: 16px; }
+/* what to do: one card per action, number on the left, the evidence on the right */
+.act { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(9rem, 15rem); gap: 6px 20px; align-items: start; }
+.act-n { position: relative; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; font-family: var(--f-head);
+  font-size: 21px; font-weight: 600; color: var(--link); transform: rotate(-5deg); }
+.act-n::before { content: ""; position: absolute; inset: 0; border: 2px solid var(--accent); border-radius: var(--ring); }
+.act-body p { margin: 6px 0; max-width: 54rem; }
+.act-k { display: flex; flex-direction: column; gap: 4px; padding-left: 16px; border-left: 1.5px dashed var(--edge); }
+@media (max-width: 720px) { .act { grid-template-columns: auto minmax(0, 1fr); } .act-k { grid-column: 2; padding: 8px 0 0; border-left: 0; border-top: 1.5px dashed var(--edge); } }
+/* the rmse formula on the model comparison page */
+.rmse { font-family: var(--f-head); font-size: 16px; white-space: nowrap; color: var(--head); margin: 6px 0; }
 /* references list: numbered, with a hanging indent like a bibliography */
 .refs { margin: 10px 0 4px; padding-left: 1.6em; }
 .refs li { margin-bottom: 8px; line-height: 1.5; overflow-wrap: anywhere; }
@@ -301,6 +321,10 @@ button.hb:hover { background: var(--hover); }
 
 /* ---------- report style tables and figure notes (section 4) ---------- */
 .sub { font-family: var(--f-head); font-size: 21px; font-weight: 600; color: var(--head); margin: 0 0 4px; line-height: 1.25; }
+/* under each question in "Digging into the data": why the answer matters, and the course method in small print at the bottom */
+.why-line { margin: 2px 0 6px; max-width: 54rem; font-size: 15px; }
+.why-line b { color: var(--link); }
+.method { margin: 16px 0 0; font-size: 12.5px; font-style: italic; color: var(--muted); }
 
 /* buttons above a chart that change only that chart (section 4) */
 .ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin: 12px 0 6px; }

@@ -65,7 +65,7 @@ export function head(title, note, id) {
 export function section(num, title, id, text, what = "") {
   const numbered = typeof num === "number";
   return `<div class="sec" id="${id}">${numbered ? `<span class="sec-n">${num}</span>` : ""}
-    <div><div class="sec-k">${numbered ? `Section ${num} of 4` : num}${what ? ` · ${what}` : ""}</div><h1 class="sec-h">${title}</h1></div></div>
+    <div><div class="sec-k">${numbered ? `Section ${num} of 5` : num}${what ? ` · ${what}` : ""}</div><h1 class="sec-h">${title}</h1></div></div>
     ${text ? `<p class="sec-p">${text}</p>` : ""}`;
 }
 

@@ -1,11 +1,21 @@
-//the intro page people see first: the question, 4 key findings and buttons into each part
+//the intro page people see first: the question, 4 key findings, and a map of the dashboard
 //it always uses all 731 days and all riders, so the findings dont change with the filters
 import { DATA, hourlyAverage, mean } from "../data.js";
 import { fhour, fint, fpct, fspct } from "../format.js";
 import { DISRUPTED } from "../settings.js";
 import { go } from "../state.js";
 import { corr } from "../stats.js";
-import { LABS } from "./eda.js";
+
+//every part of the dashboard: [view, badge, name, what you get from it]
+const MAP = [
+  ["overview", "◉", "Overview", "The headline numbers and every day of 2011–2012 on one chart. Click any day to see what happened."],
+  ["when", "1", "When do people ride?", "The hours and days that are busiest, so bikes are where riders are at the right time."],
+  ["disrupt", "2", "What throws it off?", "The storms and holidays that wiped out demand, and how far below normal they fell."],
+  ["riders", "3", "Who's riding?", "Members who commute vs casual riders out for fun, and when each group rides."],
+  ["analysis", "4", "Digging into the data", "Eight questions a manager would ask, each answered with charts and plain-language notes."],
+  ["models", "5", "Forecasting demand", "Plan any day: pick the weather and see expected rentals hour by hour, and what moves demand most."],
+  ["plan", "✓", "What to do", "Six actions for the operations team, each backed by the evidence in this dashboard."],
+];
 
 export function render(v, el) {
   const days = DATA.days;
@@ -34,7 +44,7 @@ export function render(v, el) {
       <div class="question"><b>The question:</b> how are the time of day, the season, the weather and the type of day related to the number
       of bike rentals, and how do casual and registered riders differ?</div>
       <div class="hero-btns"><button class="btn primary" data-go="overview">Start with the overview →</button>
-        <button class="btn" data-go="analysis" data-lab="1">See my work</button></div>
+        <button class="btn" data-go="plan">Skip to what to do</button></div>
     </div>
 
     <div class="over">Four things the data told me</div>
@@ -42,7 +52,7 @@ export function render(v, el) {
       ${finding(fhour(peak), "the rush is real", `The busiest hour on working days, with a second commuter peak at ${fhour(morning)}. The quietest time is around
         ${fhour(quiet)}, with about ${fint(all[quiet])} rentals an hour.`, "when", null, "When do people ride?")}
       ${finding(fspct(rain), "rain ruins everything", `Rain or snow days have ${fpct(Math.abs(rain))} fewer rentals than clear days, and warmer days are busier
-        (r = +${r.toFixed(2)}).`, "analysis", 4, "Weather and rentals")}
+        (r = +${r.toFixed(2)}).`, "analysis", 4, "Does weather move demand?")}
       ${finding(disrupted, "days that went sideways", "days fell more than 50% below what the model expected for their weather, mostly storms like Hurricane Sandy and holidays.",
         "disrupt", null, "What throws it off?")}
       ${finding(fpct(reg), "mostly commuters", "of rentals are by registered members, who ride at commute times. Casual riders come out on warm weekend afternoons.",
@@ -50,10 +60,10 @@ export function render(v, el) {
     </div>
 
     <div class="card">
-      <p class="sub">How the course labs are used</p>
-      <p class="note">The analysis has one part per course lab, each applied to this data. Click one to open it.</p>
-      <div class="lab-grid">${LABS.map(([n, lab, name, what]) => `<button class="lab-card" data-go="analysis" data-lab="${n}">
-        <span class="pill">${lab}</span><b>4.${n} ${name}</b><small>${what}</small></button>`).join("")}</div>
+      <p class="sub">How to read this dashboard</p>
+      <p class="note">Each part answers one question. Go in order for the full story, or jump to what you need.</p>
+      <div class="lab-grid">${MAP.map(([view, badge, name, what]) => `<button class="lab-card" data-go="${view}">
+        <span class="pill">${badge}</span><b>${name}</b><small>${what}</small></button>`).join("")}</div>
     </div>`;
   el.querySelectorAll("[data-go]").forEach((b) => b.addEventListener("click", () => go(b.dataset.go, b.dataset.lab ? +b.dataset.lab : null)));
   return Promise.resolve();

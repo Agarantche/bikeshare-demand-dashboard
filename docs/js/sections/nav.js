@@ -14,7 +14,9 @@ const ITEMS = [
   ["when", "1", "When do people ride?"],
   ["disrupt", "2", "What throws it off?"],
   ["riders", "3", "Who's riding?"],
-  ["analysis", "4", "Showing my work (labs)"],
+  ["analysis", "4", "Digging into the data"],
+  ["models", "5", "Forecasting demand"],
+  ["plan", "✓", "What to do"],
   ["data", "≡", "Data table"],
   ["references", "§", "References"],
 ];
@@ -22,9 +24,9 @@ const ITEMS = [
 export function render(v, el, redraw) {
   const item = ([view, badge, name]) => `<button class="nav-i${state.view === view ? " on" + (view !== shown ? " swipe" : "") : ""}" data-go="${view}">
     <span class="nav-n">${badge}</span><span>${name}</span></button>`;
-  //the lab parts show under analysis while its open
-  const labs = state.view === "analysis" ? LABS.map(([n, lab, name]) =>
-    `<button class="nav-i nav-sub${state.lab === n ? " on" : ""}" data-go="analysis" data-lab="${n}">4.${n} ${name} <small>${lab}</small></button>`).join("") : "";
+  //the 8 questions show under analysis while its open
+  const labs = state.view === "analysis" ? LABS.map((p) =>
+    `<button class="nav-i nav-sub${state.lab === p.n ? " on" : ""}" data-go="analysis" data-lab="${p.n}">4.${p.n} ${p.q}</button>`).join("") : "";
   const html = ITEMS.map((it) => item(it) + (it[0] === "analysis" ? labs : "")).join("");
   shown = state.view;
   const dark = mode() === "dark";

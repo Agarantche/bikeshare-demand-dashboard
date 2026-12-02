@@ -10,9 +10,11 @@
 
 [![The dashboard's home page: the research question and four key findings, styled as a ride journal](docs/img/home.png)](https://agarantche.github.io/bikeshare-demand-dashboard/)
 
-| Overview in dark mode ("Night ride") | One of the eight lab pages |
+| Overview in dark mode ("Night ride") | Digging into the data: one of the eight questions |
 |---|---|
-| ![Overview page with four number cards and the daily chart of actual vs expected rentals](docs/img/overview.png) | ![Lab 6 page with a sticky-note takeaway and boxplots of rentals by season](docs/img/analysis.png) |
+| ![Overview page with four number cards and the daily chart of actual vs expected rentals](docs/img/overview.png) | ![The "Which kinds of days are busiest?" question with a sticky-note takeaway and boxplots of rentals by season](docs/img/analysis.png) |
+| **Forecasting demand: the day planner** | **What to do: the action plan** |
+| ![The day planner: a forecast of 6,710 rentals for a clear May working day, each model's prediction, the hour-by-hour curve and what to do](docs/img/forecast.png) | ![The action plan page with six numbered actions, each with the number behind it](docs/img/plan.png) |
 
 ---
 
@@ -83,7 +85,7 @@ The analysis uses the **Bike Sharing Dataset**, downloaded from the UCI Machine 
 
 ### 2.2 Software and Resources
 
-The analysis was done in Python, using pandas for data preparation and scikit-learn for the demand prediction model. The dashboard is a website written in HTML, CSS and JavaScript, with the charts drawn by Vega-Lite (the chart system behind Python's Altair), so it runs in any browser and is hosted for free on GitHub Pages. An earlier version of the dashboard was built with Streamlit. Version control and hosting used Git and GitHub. The analysis was guided by the course data-visualization assignment, the project proposal *Data Visualization of Bike-Sharing Demand*, the course's sample final report, and the reference analysis *Bike Sharing Demand Prediction* by Subhalaxmi Rout on RPubs.
+The analysis was done in Python, using pandas for data preparation and scikit-learn for the demand prediction model, with LightGBM and XGBoost added for the model comparison. The dashboard is a website written in HTML, CSS and JavaScript, with the charts drawn by Vega-Lite (the chart system behind Python's Altair), so it runs in any browser and is hosted for free on GitHub Pages. An earlier version of the dashboard was built with Streamlit. Version control and hosting used Git and GitHub. The analysis was guided by the course data-visualization assignment, the project proposal *Data Visualization of Bike-Sharing Demand*, the course's sample final report, and the reference analysis *Bike Sharing Demand Prediction* by Subhalaxmi Rout on RPubs.
 
 ---
 
@@ -143,7 +145,7 @@ The 165 missing hours do not indicate an error. They are hours with no rentals r
 
 ## 5 Exploratory Data Analysis
 
-Every table and figure below is in the dashboard's **Section 4: Exploratory data analysis**, where it updates with the filters, the rider type and the buttons above each chart. Each part is one task from the analysis plan (`AnalysisPlan.docx`) and uses the methods of one course lab, applied to the bike data:
+Every table and figure below is in the dashboard's **Section 4: Digging into the data**, where it updates with the filters, the rider type and the buttons above each chart. Each part is one task from the analysis plan (`AnalysisPlan.docx`) and uses the methods of one course lab, applied to the bike data:
 
 | Part | Plan task | Lab | Methods used |
 |---|---|---|---|
@@ -449,7 +451,7 @@ Open **https://agarantche.github.io/bikeshare-demand-dashboard/** in any browser
 
 The work is split between Python and JavaScript:
 
-1. **Python does the analysis once.** `export_data.py` uses `prep.py` to clean the data and `model.py` to work out the expected rentals for every day, then saves the results as two small JSON files in `docs/data/`.
+1. **Python does the analysis once.** `export_data.py` uses `prep.py` to clean the data and `model.py` to work out the expected rentals for every day, then saves the results as two small JSON files in `docs/data/`. `compare_models.py` separately tests ten kinds of models and a combined forecast and saves their scores as `models.json`, and `forecast.py` uses the combined forecast for the day planner, the scenarios and the temperature curve (`forecast.json`).
 2. **JavaScript draws the page.** `docs/index.html` loads those files, and the code in `docs/js/` does all the filtering, clicking and charts in the browser, so the page responds instantly and needs no server.
 
 ### What's on the Page
@@ -458,12 +460,17 @@ Built with HTML, CSS, JavaScript and Vega-Lite. The dashboard is styled as a **r
 
 A **sidebar menu** opens one part of the dashboard at a time, so there is no long page to scroll; on a phone it becomes a menu bar across the top. Each part has its own address (like `#when` or `#analysis-3`), so the browser's back button works and a link can open a specific part. The **filter bar** (rider type, year, season, day type, weather and reset) stays at the top of every part except Home, and the **dark mode / light mode** button is in the sidebar.
 
-- **Home:** the research question, four key findings, and one button per course lab.
+- **Home:** the research question, four key findings, and a map of the dashboard saying what each part is for.
 - **Overview:** headline numbers with comparisons, and a daily chart of actual vs expected rentals with disrupted days and known events labeled. Click any day to open its details (with Prev / Next).
 - **Section 1 – When do people actually ride?** Weekday × hour heatmap (click a cell to break it down; its season and weather lists filter the whole page) and the daily rhythm by day type.
 - **Section 2 – What knocks demand off course?** A note on the worst day and the disrupted days table (click a row to open that day in the Overview).
 - **Section 3 – Who's on the bikes?** Commuters vs leisure riders through the day, on working days and weekends, with the commute peaks labeled.
-- **Section 4 – Showing my work (exploratory data analysis):** the tables and Figures 1–11 from Section 5 of this report, one lab at a time (Labs 2–9) with Previous / Next. Each part shows a one-line takeaway on a sticky note, with the full explanation under **Read more**. Buttons above each chart switch between the views compared in the labs, such as the number of bins, boxplot vs violin vs jittered points, or count vs proportional bars.
+- **Section 4 – Digging into the data:** the tables and Figures 1–11 from Section 5 of this report, as eight questions a manager would ask (such as "What does a normal day look like?" or "Which factors matter most?"), each with a line on why it matters and the course lab it uses (Labs 2–9) in small print, with Previous / Next. Each part shows a one-line takeaway on a sticky note, with the full explanation under **Read more**. Buttons above each chart switch between the views compared in the labs, such as the number of bins, boxplot vs violin vs jittered points, or count vs proportional bars.
+- **Section 5 – Forecasting demand:** a **combined forecast**, the average of a random forest, LightGBM and XGBoost (both split by rider type), chosen with cross-validation on the training days. It misses a typical day by about 665 rentals (R² 0.90) on held-out days, better than any single model.
+  - **Plan a day:** pick the month, working day or weekend, the weather and the temperature to see the forecast, its likely range, what each model said, the expected rentals hour by hour, and what to do on a day like that.
+  - **What the models learned:** how temperature changes demand (it peaks around 73°F), what one change at a time does to a typical day (rain −41%, a 45°F cold snap −28%, a Saturday +7%), each model's prediction next to the combined one, and which inputs the forecast leans on.
+  - **How far can you trust it?** Ten models (average, linear regression, Poisson GLM, decision tree, random forest, gradient boosting, LightGBM, XGBoost, and LightGBM and XGBoost split by rider type) plus the combined forecast, trained on a random 80% of the days and scored by RMSE on the other 20%, forecast vs actual, and a harder train-on-the-past test of July–December 2012. A box for analysts adds training vs test error and the full results table. These results don't change with the filters.
+- **What to do:** six actions for the operations team (rebalance before the commute, repair in the quiet hours, plan crews from the weather forecast, run weekends differently, size the fleet for busy days, and expect a few days to go sideways), each with the number behind it and a link to the evidence.
 - **Data table:** the filtered days, with a **Download as CSV** button.
 - **References:** the data sources, written materials, software and tools used, and who worked on the project.
 
@@ -481,16 +488,20 @@ A **sidebar menu** opens one part of the dashboard at a time, so there is no lon
 | `docs/js/charts.js` | Chart helpers (Vega-Lite) |
 | `docs/js/format.js` | Number formatting and small HTML helpers (tables, legends, bar lists) |
 | `docs/js/stats.js` | Percentiles, skewness, correlation, histogram bins, `cut()` groups and density curves for Section 4 |
-| `docs/js/sections/` | One file per part of the page: `nav` (sidebar), `home`, `overview`, `daily`, `when`, `disrupt`, `riders`, `eda`, `footer` (data table and footer) |
-| `docs/data/` | `days.json` and `hours.json`, made by `export_data.py` |
+| `docs/js/sections/` | One file per part of the page: `nav` (sidebar), `home`, `overview`, `daily`, `when`, `disrupt`, `riders`, `eda`, `models` (forecasting), `plan` (what to do), `footer` (data table and footer), `refereneceAndAckknowledgment` (references) |
+| `docs/data/` | `days.json` and `hours.json`, made by `export_data.py`, `models.json`, made by `compare_models.py`, and `forecast.json`, made by `forecast.py` |
 | `docs/img/` | Screenshots of the dashboard, shown at the top of this README |
 | `export_data.py` | Runs the cleaning and the model, and saves the results for the website |
 | `prep.py` | Loads and cleans the data |
+| `compare_models.py` | Trains ten models and the combined forecast on the same training days, scores them by RMSE on held-out test days, and saves the results for Section 5 |
+| `forecast.py` | Trains the combined forecast on all days and saves the day planner, the scenarios and the temperature curve for Section 5 (run it after `compare_models.py`) |
 | `model.py` | The demand model: expected rentals per day, known events, and a cache so it only retrains when something changes |
 | `bike+sharing+dataset (1)/` | The dataset: `day.csv` and `hour.csv` |
 | `ProjectProposal.pdf` | The project proposal |
 | `DataSources.docx` | Section 2 (data sources, data directory, references) as a Word document |
 | `AnalysisPlan.docx` | Task outline and analysis plan: research questions, data preparation, Tasks 1–10 and the lab application table |
+| `BikeShare_Report.Rmd`, `BikeShare_Report.docx` | The written report on the hourly data in the style of an exam project report: Tasks 1–10 apply Labs 1–10, Task 11 is the executive summary. Knit the `.Rmd` in RStudio with `report_style.docx` next to it |
+| `BikeShare_Intro_Slides.pptx` | Six intro slides for the presentation, which then moves to the live dashboard |
 | `BikeShare_Analysis.Rmd` | The analysis in R (R Markdown), applying six course labs (Labs 2, 3, 5, 6, 7 and 9) to the dataset. Open it in RStudio and click **Knit** |
 
 ---

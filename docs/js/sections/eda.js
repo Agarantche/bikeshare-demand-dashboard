@@ -37,16 +37,26 @@ const CORR_VARS = [["temp_f", "Temperature"], ["feels_like_f", "Feels-like"], ["
 //the lab that was open last time (for the highlighter swipe on the lab buttons)
 let shownLab = null;
 
-//the 8 parts: [number, lab, short name, what it shows, full title] (the sidebar and home page use this too)
+//the 8 parts, each one a question a bike-share manager would ask (the sidebar and home page use this too)
+//q is the short question, title the full one, why says what the answer is good for,
+//and lab / method say which course lab the methods come from (shown in small print at the bottom of each part)
 export const LABS = [
-  [1, "Lab 2", "Variable types", "Which variables are numbers or categories, and the order of their levels", "Understanding the dataset and variable types"],
-  [2, "Lab 3", "One number", "Histogram, density curve and boxplot, with bins, zoom and log scale", "One numerical variable: rentals"],
-  [3, "Lab 4", "One category", "Frequency tables and bar charts in natural or frequency order", "One categorical variable: how the days are split"],
-  [4, "Lab 5", "Two numbers", "Scatterplot with transparency and smooth or straight trend lines", "Two numerical variables: weather and rentals"],
-  [5, "Lab 6", "Number by group", "Boxplot, violin, jitter and bar of means, and a confounder", "A numerical variable across categories: rentals by group"],
-  [6, "Lab 7", "Two categories", "Two-way table, row and column %, stacked bars and a heatmap", "Two categorical variables: season and weather"],
-  [7, "Lab 8", "Grouped number", "cut(temp, 5) vs demand level, count vs proportional bars", "A grouped number and a category: temperature groups and demand"],
-  [8, "Lab 9", "Correlation", "Correlation matrix and correlation within each season", "Correlation: how strong are the relationships?"],
+  { n: 1, q: "Can we trust the data?", title: "Can we trust the data?", lab: "Lab 2", method: "variable types and factor levels",
+    why: "Checks what every column means and that nothing is missing or counted twice, so the numbers on every other page can be trusted." },
+  { n: 2, q: "What's a normal day?", title: "What does a normal day look like?", lab: "Lab 3", method: "describing one numerical variable",
+    why: "How many rentals a typical day or hour gets, and how often it is far busier or quieter. This is what sets how many bikes to plan for." },
+  { n: 3, q: "How often is it rainy?", title: "How often do rainy days, weekends and holidays come up?", lab: "Lab 4", method: "describing one categorical variable",
+    why: "How the days split across weather, seasons and types of day, so you know how often you will be planning for a wet day or a day off." },
+  { n: 4, q: "Does weather move demand?", title: "Does the weather move demand?", lab: "Lab 5", method: "relationships between two numerical variables",
+    why: "How temperature, humidity and wind go with daily rentals, so you know which parts of the weather forecast to watch." },
+  { n: 5, q: "Which days are busiest?", title: "Which kinds of days are busiest?", lab: "Lab 6", method: "a numerical variable across categories",
+    why: "Compares rentals across seasons, weather and types of day, and checks whether it is the cold, not the calendar, that slows winter down." },
+  { n: 6, q: "Is bad weather seasonal?", title: "Does bad weather bunch up in some seasons?", lab: "Lab 7", method: "relationships between two categorical variables",
+    why: "Whether rainy days cluster in some seasons, which changes how many quiet days to expect, and staff for, in each season." },
+  { n: 7, q: "How warm is a busy day?", title: "How warm does it need to be for a busy day?", lab: "Lab 8", method: "a grouped numerical variable against a category",
+    why: "The share of quiet, normal and busy days at each temperature: a quick guide for planning straight from the weather forecast." },
+  { n: 8, q: "What matters most?", title: "Which factors matter most?", lab: "Lab 9", method: "correlation analysis",
+    why: "Ranks how strongly each factor moves with rentals, so you know what to watch first, and where a simple number can mislead." },
 ];
 
 //colors for ordered categories, light to strong (weather from clear to rain, demand from low to high)
@@ -191,7 +201,7 @@ export function render(v, el) {
   for (const gr of seasonGroups) medTemp[gr[0].season] = median(gr.map((x) => x.temp_f));
 
   //---------- the page: lab buttons, then only the open part ----------
-  const n = state.lab, [, lab, , , title] = LABS[n - 1];
+  const n = state.lab, part = LABS[n - 1];
   //the full explanation folds away under "Read more", the one line takeaway (#k) stays visible
   const more = (inner) => `<details class="more"><summary>Read more</summary>${inner}</details>`;
   const CARDS = {
@@ -242,19 +252,21 @@ export function render(v, el) {
         a relationship that first rises and then falls. Much of the seasonal difference comes from temperature, but this is an association in observational
         data: daylight hours, holidays and the 2011 to 2012 growth also differ across the year.</p>`)}`,
   };
-  const step = (m, dir) => (m < 1 || m > 8 ? `<span></span>` : `<button class="btn" data-lab="${m}">${dir < 0 ? "‹ " : ""}4.${m} ${LABS[m - 1][2]}${dir > 0 ? " ›" : ""}</button>`);
+  const step = (m, dir) => (m < 1 || m > 8 ? `<span></span>` : `<button class="btn" data-lab="${m}">${dir < 0 ? "‹ " : ""}4.${m} ${LABS[m - 1].q}${dir > 0 ? " ›" : ""}</button>`);
 
   const swipe = n !== shownLab; //the highlighter only swipes across a newly opened lab
   shownLab = n;
-  el.innerHTML = section(4, "Showing my work", "sec-eda",
-    "One part per course lab, applied to the bike data. Pick a lab below; the buttons above a chart change only that chart, and everything follows the filters at the top.",
-    "exploratory data analysis") +
-  `<div class="lab-tabs" role="tablist">${LABS.map(([m, l, short]) =>
-    `<button class="lab-tab${m === n ? " on" + (swipe ? " swipe" : "") : ""}" role="tab" aria-selected="${m === n}" data-lab="${m}"><b>4.${m}</b> ${short}<small>${l}</small></button>`).join("")}</div>
+  el.innerHTML = section(4, "Digging into the data", "sec-eda",
+    "Eight questions a bike-share manager would ask, each answered with the data. Pick a question below; the buttons above a chart change only that chart, and everything follows the filters at the top.",
+    "the evidence") +
+  `<div class="lab-tabs" role="tablist">${LABS.map((p) =>
+    `<button class="lab-tab${p.n === n ? " on" + (swipe ? " swipe" : "") : ""}" role="tab" aria-selected="${p.n === n}" data-lab="${p.n}"><b>4.${p.n}</b> ${p.q}</button>`).join("")}</div>
   <div class="card lab-card-open">
-    <div class="sub-row"><p class="sub">4.${n} ${title}</p><span class="pill">Task ${n} · ${lab}</span></div>
+    <p class="sub">4.${n} ${part.title}</p>
+    <p class="why-line"><b>Why it matters:</b> ${part.why}</p>
     <p class="take" id="k">${n === 1 ? "Categories stored as numbers in the file (season, weather) were turned into labelled, ordered levels before any analysis, and there are no missing values or duplicates." : ""}</p>
     ${CARDS[n]()}
+    <p class="method">Course method: ${part.lab}, ${part.method}</p>
     <div class="pager">${step(n - 1, -1)}${step(n + 1, 1)}</div>
   </div>`;
   el.querySelectorAll("[data-lab]").forEach((b) => b.addEventListener("click", () => { go("analysis", +b.dataset.lab); }));
