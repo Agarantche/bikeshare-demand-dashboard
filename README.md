@@ -501,7 +501,8 @@ A **sidebar menu** opens one part of the dashboard at a time, so there is no lon
 | `DataSources.docx` | Section 2 (data sources, data directory, references) as a Word document |
 | `AnalysisPlan.docx` | Task outline and analysis plan: research questions, data preparation, Tasks 1–10 and the lab application table |
 | `BikeShare_Report.Rmd`, `BikeShare_Report.docx` | The written report on the hourly data in the style of an exam project report: Tasks 1–10 apply Labs 1–10, Task 11 is the executive summary. Knit the `.Rmd` in RStudio with `report_style.docx` next to it |
-| `BikeShare_Intro_Slides.pptx` | Six intro slides for the presentation, which then moves to the live dashboard |
+| `BikeShare_Intro_Slides.pptx` | Seven intro slides (including an About Me slide) in the ride journal look, with Morph transitions and build animations, after which the presentation moves to the live dashboard |
+| `BikeShare_Presenter_Notes.docx` | Notes for the live walkthrough: timing, key numbers, and for each page where to click, what to say and likely questions |
 | `BikeShare_Analysis.Rmd` | The analysis in R (R Markdown), applying six course labs (Labs 2, 3, 5, 6, 7 and 9) to the dataset. Open it in RStudio and click **Knit** |
 
 ### Version History
